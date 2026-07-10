@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<menu name="applications" id="whiskermenu-1">
+  <item name="Spark Store" id="spark-store">
+    <action name="execute">
+      <command>spark-store</command>
+    </action>
+  </item>
+  <separator/>
+  <item name="Firefox" id="firefox">
+    <action name="execute">
+      <command>firefox-esr</command>
+    </action>
+  </item>
+  <item name="LibreOffice" id="libreoffice">
+    <action name="execute">
+      <command>libreoffice</command>
+    </action>
+  </item>
+  <separator/>
+  <item name="System Settings" id="xfce4-settings-manager">
+    <action name="execute">
+      <command>xfce4-settings-manager</command>
+    </action>
+  </item>
+</menu>

@@ -4,21 +4,28 @@ echo "=========================================="
 echo "    OpenBlack OS 后安装配置"
 echo "=========================================="
 
-gsettings set org.xfce.desktop.background picture-uri file:///usr/share/backgrounds/openblack/openblack-wallpaper.png
-gsettings set org.xfce.desktop.background picture-options 'zoom'
+WALLPAPER="/usr/share/backgrounds/openblack/openblack-wallpaper.png"
 
-gsettings set org.xfce.desktop.interface gtk-theme 'OpenBlack-Dark'
-gsettings set org.xfce.desktop.interface icon-theme 'Papirus-Dark'
-gsettings set org.xfce.desktop.interface cursor-theme 'Breeze'
-gsettings set org.xfce.desktop.interface font-name 'Noto Sans CJK SC 11'
+# --- 壁纸 ---
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image -s "$WALLPAPER" -n -t string
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/image-style -s 5 -n -t int
 
-gsettings set org.xfce.mousepad.preferences.view font-name 'Noto Sans CJK SC 12'
+# --- GTK 主题 / 图标 / 字体 ---
+xfconf-query -c xsettings -p /Net/ThemeName -s "OpenBlack-Dark" -n -t string
+xfconf-query -c xsettings -p /Net/IconThemeName -s "Papirus-Dark" -n -t string
+xfconf-query -c xsettings -p /Gtk/CursorThemeName -s "Breeze" -n -t string
+xfconf-query -c xsettings -p /Gtk/FontName -s "Noto Sans CJK SC 10" -n -t string
+xfconf-query -c xsettings -p /Gtk/MonospaceFontName -s "Noto Sans Mono CJK SC 10" -n -t string
 
-gsettings set org.xfce.thunar.preferences default-font 'Noto Sans CJK SC 11'
+# --- Thunar 文件管理器字体 ---
+xfconf-query -c xfce4-settings-editor -p /last-image -s "$WALLPAPER" -n -t string 2>/dev/null || true
 
-gsettings set org.xfce.xfce4-panel.panel:0 size 40
-gsettings set org.xfce.xfce4-panel.panel:0 position 'p=8;x=0;y=0'
+# --- 面板尺寸 ---
+xfconf-query -c xfce4-panel -p /panels/panel-0/size -s 40 -n -t int 2>/dev/null || true
 
-gsettings set org.gnome.desktop.input-sources sources "[('ibus', 'libpinyin')]"
+# --- IBus 输入法 ---
+if command -v ibus-daemon &>/dev/null; then
+    ibus write-cache --system 2>/dev/null || true
+fi
 
 echo "后安装配置完成!"

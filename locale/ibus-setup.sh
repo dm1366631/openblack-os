@@ -1,15 +1,9 @@
 #!/bin/bash
 
-gsettings set org.gnome.desktop.input-sources sources "[('ibus', 'libpinyin')]"
-gsettings set org.gnome.desktop.input-sources xkb-options "['grp:alt_shift_toggle', 'grp_led:scroll']"
-
-ibus-daemon -drx
-
-mkdir -p ~/.config/ibus
-cat > ~/.config/ibus/bus <<EOF
-[Bus]
-Address=unix:abstract=/tmp/dbus-XXXXXX
-Socket=/tmp/dbus-XXXXXX
-EOF
+# 配置 IBus 拼音输入法
+if command -v ibus-daemon &>/dev/null; then
+    ibus-daemon -drx
+    ibus write-cache --system 2>/dev/null || true
+fi
 
 echo "IBus configuration completed!"

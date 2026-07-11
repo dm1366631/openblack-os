@@ -18,8 +18,6 @@ fonts-noto-cjk
 fonts-noto-color-emoji
 ibus
 ibus-libpinyin
-language-pack-zh-hans
-language-pack-zh-hans-base
 firefox-esr
 thunderbird
 libreoffice

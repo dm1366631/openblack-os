@@ -1,0 +1,15 @@
+Package: *
+Pin: release o=LP-PPA-spark-store-team-stable
+Pin-Priority: 1
+
+Package: spark-store
+Pin: release o=LP-PPA-spark-store-team-stable
+Pin-Priority: 500
+
+Package: spark-core
+Pin: release o=LP-PPA-spark-store-team-stable
+Pin-Priority: 500
+
+Package: libspark
+Pin: release o=LP-PPA-spark-store-team-stable
+Pin-Priority: 500

@@ -36,9 +36,7 @@ apt install -y \
     fonts-noto-cjk \
     fonts-noto-color-emoji \
     ibus ibus-pinyin \
-    ibus-libpinyin \
-    language-pack-zh-hans \
-    language-pack-zh-hans-base
+    ibus-libpinyin
 
 echo ""
 echo "[4/6] 安装应用程序..."
@@ -57,7 +55,8 @@ apt install -y \
 echo ""
 echo "[5/6] 安装星火应用商店..."
 apt install -y wget apt-transport-https
-wget -qO - https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6B75A9DB65934936 | gpg --dearmor -o /etc/apt/trusted.gpg.d/spark-store.gpg
+wget -qO - 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6B75A9DB65934936' | gpg --dearmor -o /etc/apt/trusted.gpg.d/spark-store.gpg
+cp "$OPENBLACK_DIR/config/spark-store-pin" /etc/apt/preferences.d/spark-store-pin
 apt update
 apt install -y spark-store
 
@@ -86,8 +85,16 @@ cp "$OPENBLACK_DIR/locale/ibus-setup.sh" /etc/skel/.config/ibus/setup.sh
 chmod +x /etc/skel/.config/ibus/setup.sh
 
 useradd -m -s /bin/bash openblack || true
-echo "openblack:openblack" | chpasswd || true
 usermod -aG sudo openblack
+
+echo ""
+echo "请为 openblack 用户设置密码："
+while ! passwd openblack; do
+    echo "密码设置失败，请重试："
+done
+
+groupadd -r autologin 2>/dev/null || true
+usermod -aG autologin openblack
 
 mkdir -p /usr/share/backgrounds/openblack
 if [ -f "$OPENBLACK_DIR/assets/wallpaper.png" ]; then
